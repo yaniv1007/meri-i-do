@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="theme-color" content="#240a15">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>I do, to my body | meri</title>
+<meta name="description" content="meri is a small overnight patch and app, in development, for getting to know your own cycle. No hormones attached.">
+<meta property="og:title" content="I do, to my body.">
+<meta property="og:description" content="Take your vows and sign your own certificate. No hormones attached.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://yaniv1007.github.io/meri-i-do/assets/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="assets/heart-pink.png">
+<meta property="og:url" content="https://yaniv1007.github.io/meri-i-do/">
+<link rel="icon" href="assets/heart-berry.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;600;700&family=Pinyon+Script&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--night:#240a15;--plum:#32101f;--wine:#401426;--berry:#7b1637;--cream:#f7eee2;--candle:#f2c98a;--soft:#cfb6bf;--lime:#d3f24e;--pad:clamp(20px,5vw,72px)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--night);color:var(--cream);font:400 1.0625rem/1.6 "DM Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:Anton,Impact,sans-serif;font-weight:400;line-height:1.08;letter-spacing:-.012em;text-transform:uppercase;text-wrap:balance}
+h2{font-size:clamp(2.4rem,5vw,4.1rem)}
+img,canvas{display:block;max-width:100%;height:auto}
+a{color:inherit}
+section{padding:clamp(64px,9vw,120px) var(--pad)}
+.wrap{max-width:1160px;margin:0 auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 28px;border:0;border-radius:4px;background:var(--lime);color:var(--wine);font:600 1.0625rem "DM Sans",sans-serif;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .2s}
+.btn:hover{background:var(--cream)}
+:focus-visible{outline:3px solid var(--lime);outline-offset:3px}
+
+.garland{height:72px;background:url(assets/garland.svg) center top/360px 72px repeat-x}
+
+header{display:flex;justify-content:space-between;align-items:center;padding:4px var(--pad) 20px}
+header img{width:104px}
+header .btn{min-height:44px;padding:0 20px;font-size:.95rem}
+
+.script{text-transform:none;font-family:"Pinyon Script",cursive;font-weight:400;letter-spacing:0;line-height:1}
+.hero{padding-top:8px;padding-bottom:clamp(64px,8vw,110px)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,72px);align-items:center}
+h1{font-size:clamp(7rem,13vw,10.5rem);line-height:1}
+h1 .script{display:block;font-size:.64em;margin:-.02em 0 0 .04em;color:var(--candle)}
+.hero .invite{font:600 clamp(1.25rem,2vw,1.5rem)/1.35 "DM Sans",sans-serif;max-width:21em;margin-top:30px}
+.hero .what{max-width:30em;margin:14px 0 28px;font-size:1.15rem;font-weight:500}
+.note b{color:var(--cream);font-weight:600}
+.note{display:block;margin-top:14px;font-size:.92rem;color:var(--soft)}
+.lead-shot{position:relative;width:100%;max-width:440px;justify-self:end}
+.patch{position:absolute;right:-7%;top:58%;width:36%;transform:rotate(9deg);filter:drop-shadow(0 6px 10px rgba(0,0,0,.45));animation:land .7s cubic-bezier(.3,1.35,.5,1)}
+@keyframes land{from{transform:rotate(-4deg) scale(1.25)}}
+.snap.lead-shot figcaption{display:flex;justify-content:space-between;gap:20px}
+.tag{text-align:right}.tag b{display:block}
+
+.shot{width:100%;aspect-ratio:3/4;object-fit:cover}
+.shot.flash{animation:flash .9s ease-out}
+@keyframes flash{from{filter:brightness(2.1) contrast(.8)}}
+.snap{margin:0}
+.snap figcaption{margin-top:12px}
+.snap figcaption,.nights .stamp{font:400 .84rem/1.5 "Space Mono",monospace;color:var(--cream)}
+.snap time,.stamp time{display:block;font-weight:700;color:var(--lime)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.4vw,18px);align-items:start}
+.pair .snap+.snap{margin-top:clamp(28px,4vw,56px)}
+.act{padding-top:0}
+.act .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,5vw,72px);align-items:center}
+.act h2{font-size:clamp(3.2rem,7vw,5.8rem)}
+.act em{display:block;font-style:normal;color:var(--lime)}
+.evening{padding-top:0}
+.duo{display:grid;grid-template:"h p" auto "s p" 1fr/1fr minmax(0,400px);column-gap:clamp(32px,6vw,88px)}
+.duo h2{grid-area:h}.duo .snap{grid-area:p}.duo .steps{grid-area:s}
+.end .wrap{display:grid;grid-template-columns:minmax(0,400px) 1fr;gap:clamp(28px,5vw,72px);align-items:center}
+.ask,.end .script{font-size:clamp(4.6rem,10vw,8rem);color:var(--candle)}
+.ask{text-align:center;margin-bottom:clamp(28px,4vw,48px)}
+.end .script{margin-top:12px}
+.ask{scroll-margin-top:36px}
+.end{padding-top:0;padding-bottom:clamp(48px,6vw,80px)}
+
+.lace{position:relative}
+.lace::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:15px;background:radial-gradient(circle at 50% 100%,var(--edge) 14px,transparent 14.6px) center bottom/30px 15px repeat-x}
+.vows{background:var(--plum);--edge:var(--plum);padding-top:0}
+.vows .garland{margin:0 calc(-1*var(--pad)) clamp(32px,5vw,56px)}
+.book,.paper{color:var(--wine);--soft:#6b4a57}
+.table{position:relative;max-width:880px;margin:0 auto}
+.table::before,.table::after{content:"";position:absolute;width:340px;height:460px;bottom:-120px;pointer-events:none;filter:blur(3px)}
+.table::before{right:calc(100% - 90px);background:radial-gradient(circle at 120px 250px,rgba(255,200,120,0.42) 0,rgba(255,200,120,0.34) 25px,rgba(255,170,80,0.09) 33px,transparent 90px),radial-gradient(circle at 196px 176px,rgba(255,200,120,0.34) 0,rgba(255,200,120,0.27) 14px,rgba(255,170,80,0.07) 22px,transparent 57px),radial-gradient(circle at 210px 300px,rgba(255,176,96,0.26) 0,rgba(255,176,96,0.21) 33px,rgba(255,170,80,0.06) 41px,transparent 114px),radial-gradient(circle at 84px 140px,rgba(255,200,120,0.22) 0,rgba(255,200,120,0.18) 6px,rgba(255,170,80,0.05) 14px,transparent 33px)}
+.table::after{left:calc(100% - 90px);background:radial-gradient(circle at 190px 206px,rgba(255,200,120,0.4) 0,rgba(255,200,120,0.32) 29px,rgba(255,170,80,0.09) 37px,transparent 102px),radial-gradient(circle at 250px 296px,rgba(255,200,120,0.32) 0,rgba(255,200,120,0.26) 15px,rgba(255,170,80,0.07) 23px,transparent 60px),radial-gradient(circle at 120px 310px,rgba(255,176,96,0.26) 0,rgba(255,176,96,0.21) 37px,rgba(255,170,80,0.06) 45px,transparent 126px),radial-gradient(circle at 226px 110px,rgba(255,200,120,0.2) 0,rgba(255,200,120,0.16) 8px,rgba(255,170,80,0.04) 16px,transparent 39px),radial-gradient(circle at 150px 120px,rgba(255,200,120,0.26) 0,rgba(255,200,120,0.21) 3px,rgba(255,170,80,0.06) 11px,transparent 24px)}
+.book{position:relative;z-index:1}
+.vows{overflow-x:clip}
+.rsvp .lead{max-width:36em;margin-top:18px;font-size:1.1rem}
+.book{display:grid;grid-template-columns:.8fr 1.2fr;max-width:880px;margin:0 auto;background:#fffdf8;border-radius:6px;box-shadow:0 0 90px -10px rgba(255,190,110,.28)}
+.book>*{padding:clamp(28px,4vw,48px)}
+.page{display:flex;flex-direction:column;justify-content:center;text-align:center;border-right:1px solid #dcc6cd;background:linear-gradient(90deg,transparent 86%,rgba(64,20,38,.05))}
+.page h2{font-size:clamp(1.7rem,2.6vw,2.1rem)}
+.page .script{font-size:clamp(2.8rem,4.6vw,3.6rem);color:var(--berry);margin-bottom:14px}
+.page p{margin-top:12px;color:var(--soft);font-size:.98rem}
+.vowlist{list-style:none;margin:0;display:grid;align-content:center;gap:4px}
+.vowlist label{display:grid;grid-template-columns:34px 1fr;align-items:center;gap:14px;min-height:52px;cursor:pointer;font-size:1.0625rem;line-height:1.4}
+.vowlist input{position:absolute;opacity:0;width:1px;height:1px}
+.tick{position:relative;width:34px;height:34px;border-radius:50%}
+.tick img{position:absolute;inset:0;width:100%}
+.tick img+img{transform:scale(0);transition:transform .3s cubic-bezier(.3,1.5,.5,1)}
+input:checked+.tick img+img{transform:none}
+input:focus-visible+.tick{outline:3px solid var(--berry);outline-offset:3px}
+
+.steps{margin-top:32px;padding:0;list-style:none}
+.steps li{display:grid;grid-template-columns:184px 1fr;gap:16px;padding:26px 0;border-top:1px solid #6b3f51}
+.steps .script{font-size:1.95rem;white-space:nowrap;color:var(--candle)}
+p{text-wrap:pretty}
+.steps h3{font-size:1.6rem;margin-bottom:8px}
+.stamp{margin-bottom:26px}
+.steps p{color:var(--soft)}
+
+.nights{margin:56px 0 0;background:var(--plum);border-radius:4px;padding:clamp(20px,3.5vw,44px)}
+.nights svg{display:block;width:100%;height:auto;overflow:visible}
+.nights figcaption{margin-top:18px;color:var(--soft);font-size:.95rem;max-width:44em}
+.nights text{font:400 17px "Space Mono",monospace;fill:var(--cream)}
+.nights image{animation:pop .4s cubic-bezier(.3,1.5,.5,1) both;animation-play-state:paused;transform-box:fill-box;transform-origin:center}
+.nights.on image{animation-play-state:running}
+@keyframes pop{from{transform:scale(0)}}
+
+.truth .wrap{display:grid;grid-template-columns:1fr 1.2fr;gap:clamp(32px,6vw,88px)}
+.truth{padding-top:0}
+.truth dl{display:grid;gap:32px;align-content:center}
+.truth dt{font:700 1.15rem/1.4 "DM Sans",sans-serif;margin-bottom:4px}
+.truth dd{margin:0;color:var(--soft)}
+
+.story{padding-top:0}
+.story .paper{background:#fffdf8;box-shadow:0 0 90px -10px rgba(255,190,110,.22);padding:clamp(40px,4.8vw,60px) clamp(24px,7vw,96px);text-align:center;outline:1px solid var(--berry);outline-offset:-14px}
+.story .script{font-size:clamp(2.6rem,5vw,3.8rem);color:var(--berry)}
+.story blockquote{max-width:20em;margin:22px auto 0;font:600 clamp(1.4rem,2.8vw,2.05rem)/1.3 "DM Sans",sans-serif;letter-spacing:-.015em;text-wrap:balance}
+.story p{margin:22px auto 0;max-width:36em;color:var(--soft)}
+
+.rsvp{--edge:var(--wine);background:var(--wine);color:var(--cream)}
+.rsvp .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,6vw,88px);align-items:center}
+.rsvp form{display:grid;gap:18px;margin-top:32px;max-width:440px}
+.rsvp label{display:grid;gap:6px;font-weight:500}
+.rsvp input{min-height:52px;padding:0 16px;border-radius:4px;border:1px solid #a98a96;background:#4f2034;color:var(--cream);font:400 1.0625rem "DM Sans",sans-serif;width:100%}
+.rsvp small{color:#d9c3cb;font-size:.92rem}
+.rsvp input[aria-invalid=true]{border:2px solid #ffc4d4}
+.err{color:#ffc4d4;font-size:.95rem;min-height:1.5em}
+.card canvas{width:min(100%,400px);height:auto;margin:0 auto}
+.card .dl{display:none;margin:20px auto 0;width:max-content}
+.done .card .dl{display:flex}
+#rsvpTitle:focus{outline:none}
+.done form{display:none}
+.thanks{display:none;margin-top:28px;max-width:34em}
+.done .thanks{display:block}
+
+footer{padding:40px var(--pad);font-size:.92rem;color:var(--soft)}
+footer .wrap{display:grid;grid-template-columns:auto 1fr;gap:20px 56px}
+footer img{width:86px}
+footer p{max-width:62em}
+footer p+p{margin-top:10px}
+
+@media(max-width:820px){
+ .book{grid-template-columns:1fr;max-width:480px}.page{border-right:0;border-bottom:1px solid #dcc6cd;background:none}
+ .hero .wrap,.truth .wrap,.rsvp .wrap,.act .wrap,.end .wrap{grid-template-columns:1fr}
+ .duo{grid-template:"h" "p" "s"/1fr}.duo .snap{margin-top:28px}
+ .steps li{grid-template-columns:1fr;gap:6px}
+ .end .wrap>div{text-align:center}
+ .lead-shot{justify-self:start;max-width:480px}.patch{right:-3%}
+ h1{font-size:clamp(6.4rem,33vw,9rem)}
+ footer .wrap{grid-template-columns:1fr}
+ .nights text{font-size:40px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="garland" aria-hidden="true"></div>
+<header>
+  <img src="assets/logo-lime.png" alt="meri" width="1056" height="219">
+  <a class="btn" href="#say-i-do">Say I do</a>
+</header>
+<main>
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>I do <span class="script">to my body</span></h1>
+    <p class="invite">You're invited to say yes to someone you've known all your life.</p>
+    <p class="what">meri is a small patch and app, designed to help you get to know your cycle from your temperature while you sleep.</p>
+    <a class="btn" href="#say-i-do">Say I do</a>
+    <span class="note"><b>Join the guest list for launch news.</b><br>No hormones attached. In development, not a contraceptive.</span>
+  </div>
+  <figure class="snap lead-shot"><img class="shot" src="assets/photo-car.jpg" alt="A bride steps out of a vintage car at night and hides her face behind her bouquet" width="960" height="1280" fetchpriority="high"><img class="patch" src="assets/heart-pink.png" alt="" width="480" height="480"><figcaption><span><time>9:14 PM</time> Spotted: a bride.</span><span class="tag"><b>The meri patch</b> Worn overnight.</span></figcaption></figure>
+</div></section>
+
+<section class="act"><div class="wrap">
+  <h2>Who is she <em>marrying?</em></h2>
+  <div class="pair"><figure class="snap"><img class="shot" src="assets/photo-window.jpg" alt="Through a wet car window, the bride raises her hand to block the camera. Someone in a dark suit sits beside her" width="960" height="1280" loading="lazy"><figcaption><time>9:31 PM</time> Groom? No comment.</figcaption></figure><figure class="snap"><img class="shot" src="assets/photo-ring-box.jpg" alt="An open ring box in the bride's lap, in the back seat of the car. Inside, instead of a ring, is the heart patch" width="960" height="1280" loading="lazy"><figcaption><time>10:05 PM</time> That&rsquo;s not a ring.</figcaption></figure></div>
+</div></section>
+
+<section class="evening"><div class="wrap">
+  <div class="duo">
+  <h2>The order of the evening</h2>
+  <figure class="snap"><img class="shot" src="assets/photo-ribs.jpg" alt="The bride fixes her veil. A pink patterned heart patch sits on the side of her ribs" width="960" height="1280" loading="lazy"><figcaption><time>11:47 PM</time> One small detail.</figcaption></figure>
+  <ol class="steps">
+    <li><span class="script">At bedtime</span><div><h3>Stick</h3><p>A thin, flexible, battery-free patch sticks to your skin at bedtime.</p></div></li>
+    <li><span class="script">Overnight</span><div><h3>Sleep</h3><p>It is designed to track your temperature through the night, while you do nothing at all.</p></div></li>
+    <li><span class="script">In the morning</span><div><h3>See</h3><p>The app turns those nights into a picture of your cycle, built from your pattern and not an average.</p></div></li>
+  </ol>
+  </div>
+  <figure class="nights" id="nights"><p class="stamp"><time>3:00 AM</time> Meanwhile, she&rsquo;s asleep.</p><div></div>
+    <figcaption>An illustrated example, not real data. Each heart is one night. Temperature usually steps up after ovulation, and your pattern may look different.</figcaption>
+  </figure>
+</div></section>
+
+<section class="story"><div class="wrap paper"><h2 class="script">How we met</h2>
+  <blockquote>Before meri, its founder Shir spent six years on the pill. When she stopped, she wanted her cycle back.</blockquote>
+  <p>She tracked it by hand. It worked, but it asked too much of real life. So she and Kuki started building meri, for women who want to know their own bodies without making it a second job.</p>
+</div></section>
+
+<section class="truth"><div class="wrap">
+  <h2>If anyone has questions, speak now.</h2>
+  <dl>
+    <div><dt>Is meri birth control?</dt><dd>No. meri is not an approved contraceptive. Please don't use it to prevent pregnancy, and talk to your doctor before you change your method.</dd></div>
+    <div><dt>What can temperature tell me?</dt><dd>Temperature usually rises after ovulation, so it helps you look back and understand your pattern. It can't reliably tell you ahead of time when you'll ovulate.</dd></div>
+    <div><dt>Can I buy it today?</dt><dd>Not yet. meri is in development, and details may change before launch.</dd></div>
+  </dl>
+</div></section>
+
+<section class="end"><div class="wrap">
+  <figure class="snap"><img class="shot" src="assets/photo-kitchen.jpg" alt="The next morning, the bride sits alone on a kitchen counter, eating wedding cake" width="960" height="1280" loading="lazy"><figcaption><time>6:05 AM</time> Cake for breakfast.</figcaption></figure>
+  <div><h2>So, who did she marry?</h2><p class="script">Herself.</p></div>
+</div></section>
+
+<section class="vows lace"><div class="garland" aria-hidden="true"></div><div class="wrap"><p class="script ask" id="say-i-do">Will you?</p><div class="table">
+  <div class="book">
+    <div class="page"><span class="script" aria-hidden="true">I promise</span><h2>Take your vows</h2><p>Pick the ones you mean, then sign below.</p></div>
+    <ul class="vowlist" id="vows"></ul>
+  </div>
+</div></div></section>
+
+<section class="rsvp lace" id="rsvp"><div class="wrap">
+  <div id="panel">
+    <h2 id="rsvpTitle" tabindex="-1">Kindly reply</h2>
+    <p class="lead" id="rsvpLead">Join the guest list. Be first to hear when meri is ready, and take home your signed vows.</p>
+    <form id="form" novalidate>
+      <label>First name<input id="name" name="name" autocomplete="given-name" maxlength="18" required aria-describedby="err"></label>
+      <label>Email<input id="email" name="email" type="email" autocomplete="email" required aria-describedby="err"></label>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn">I do, add me to the list</button>
+      <small>Demo form for a student project. Nothing you type is sent or saved.</small>
+    </form>
+    <p class="thanks">In the real campaign, you would now be on the guest list. This is a demo, so no email was collected. The certificate is yours: save it and post it with #GettingMerid.</p>
+  </div>
+  <div class="card"><canvas id="card" width="1080" height="1350" role="img" aria-label="Your certificate"></canvas><button class="btn dl" id="dl" type="button">Save my certificate</button></div>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <img src="assets/logo-lime.png" alt="meri">
+  <div><p>meri is in development and is not an approved contraceptive. It should not be used to prevent pregnancy. This page is not medical advice.</p>
+  <p>Campaign concept by Reichman University students, Digital Marketing for Entrepreneurs, 2027. Not an official meri website. See the brand at <a href="https://www.mericycle.com" target="_blank" rel="noopener">mericycle.com</a>. The photos were made with AI and show no real person.</p></div>
+</div></footer>
+<script>
+const VOWS=["To listen to my body before I google it.","To plan around my cycle, not against it.","To stop calling it “just hormones”.","To learn my own normal, not the average one."];
+const $=id=>document.getElementById(id), picked=new Set;
+$('vows').innerHTML=VOWS.map((v,i)=>`<li><label><input type="checkbox" value="${i}" ${picked.has(i)?'checked':''}><span class="tick"><img src="assets/heart-ivory.svg" alt=""><img src="assets/heart-berry.svg" alt=""></span><span>${v}</span></label></li>`).join('');
+const T=[.42,.36,.4,.3,.34,.24,.3,.2,.27,.22,.3,.19,.25,.14,.36,.55,.68,.74,.7,.8,.76,.84,.78,.82,.75,.7,.58,.46];
+$('nights').querySelector('div').innerHTML=`<svg viewBox="0 0 1000 400" role="img" aria-label="Illustration of 28 nights of temperature: lower in the first half of the cycle, higher in the second half"><line x1="0" x2="1000" y1="345" y2="345" stroke="#a98a96" stroke-width="2"/>${T.map((t,i)=>`<image href="assets/heart-${i<14?'ivory':'rose'}.svg" x="${i*35.4}" y="${290-t*270}" width="44" height="44" style="animation-delay:${i*45}ms"/>`).join('')}<text x="0" y="26">Warmer</text><text x="0" y="330">Cooler</text><text x="0" y="388">Night 1</text><text x="1000" y="388" text-anchor="end">Night 28</text></svg>`;
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){$('nights').classList.add('on');o.disconnect()}},{threshold:.35}).observe($('nights'));
+const flash=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('flash');flash.unobserve(e.target)}}),{threshold:.45});
+document.querySelectorAll('.shot').forEach(i=>flash.observe(i));
+const load=s=>new Promise(r=>{const i=new Image;i.onload=()=>r(i);i.src=s});
+let art,signed='';
+function lines(c,t,w){const o=[];let l='';for(const x of t.split(' ')){const n=l?l+' '+x:x;if(c.measureText(n).width>w&&l){o.push(l);l=x}else l=n}o.push(l);return o}
+function draw(){
+  if(!art)return;const c=$('card').getContext('2d'),[heart,logo,patch]=art;
+  const arch=(m,t)=>{c.beginPath();c.moveTo(m,1350);c.lineTo(m,t+540-m);c.arc(540,t+540-m,540-m,Math.PI,0);c.lineTo(1080-m,1350)};
+  c.fillStyle='#fffdf8';c.fillRect(0,0,1080,1350);
+  arch(56,56);c.fillStyle='#ebdce1';c.fill();
+  arch(78,78);c.strokeStyle='#7b1637';c.lineWidth=2.5;c.stroke();
+  c.textAlign='center';c.textBaseline='alphabetic';
+  c.drawImage(patch,425,112,230,230);
+  c.fillStyle='#401426';c.font='400 176px Anton';c.fillText('I DO',540,510);
+  c.fillStyle='#7b1637';c.font='400 124px "Pinyon Script"';c.fillText('to my body',540,614);
+  const vs=[...picked].sort(),say=vs.length?vs.map(i=>VOWS[i]):['To get to know my body.'];
+  const size=[0,56,50,42,39][say.length],lh=size*1.25,gap=size*.5;
+  c.fillStyle='#401426';c.font=`500 ${size}px "DM Sans"`;
+  const rows=say.map(v=>{let w=850,l=lines(c,v,w);const n=l.length;while(n>1&&w>300){const t=lines(c,v,w-=20);if(t.length>n)break;l=t}return l}),h=rows.reduce((a,l)=>a+l.length*lh,0)+gap*(rows.length-1);
+  let y=835-h/2+size*.95;
+  for(const l of rows){for(const t of l){c.fillText(t,540,y);y+=lh}y+=gap}
+  c.fillStyle='#7b1637';c.font='400 108px "Pinyon Script"';c.fillText(signed||'Your name',540,1096);
+  c.fillStyle='#401426';c.fillRect(290,1122,500,2);
+  c.font='700 29px "Space Mono"';c.fillText('#GettingMerid',540,1168);
+  c.drawImage(logo,444,1194,192,40);
+  c.font='500 34px "DM Sans"';c.fillText('In development. Not a contraceptive.',540,1296);c.textAlign='left';
+  $('card').setAttribute('aria-label','Certificate. I do, to my body. '+say.join(' ')+' Signed, '+(signed||'your name'));
+}
+Promise.all([Promise.all(['heart-berry.svg','logo-dark.png','heart-pink.png'].map(n=>load(`assets/${n}`))),document.fonts.load('400 60px Anton'),document.fonts.load('700 30px "Space Mono"'),document.fonts.load('400 100px "Pinyon Script"'),document.fonts.load('500 38px "DM Sans"'),document.fonts.load('600 44px "DM Sans"')]).then(([a])=>{art=a;draw()});
+$('vows').onchange=e=>{const i=+e.target.value;e.target.checked?picked.add(i):picked.delete(i);draw()};
+$('name').oninput=e=>{signed=e.target.value.trim();draw()};
+const clearErr=()=>{$('err').textContent='';for(const i of ['name','email'])$(i).removeAttribute('aria-invalid')};
+$('form').oninput=clearErr;
+$('form').onsubmit=e=>{e.preventDefault();
+  const bad=(id,msg)=>{$('err').textContent=msg;$(id).setAttribute('aria-invalid','true');$(id).focus()};
+  clearErr();
+  if(!$('name').value.trim())return bad('name','Add your first name to sign the certificate.');
+  if(!$('email').checkValidity())return bad('email','That email looks incomplete. Check it and try again.');
+  document.querySelector('.rsvp').classList.add('done');$('rsvpTitle').textContent=`You're meri'd, ${signed}.`;$('rsvpLead').textContent='Here is your certificate.';$('rsvpTitle').focus({preventScroll:true})};
+$('dl').onclick=()=>$('card').toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='my-meri-certificate.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)});
+</script>
+</body>
+</html>
