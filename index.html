@@ -32,7 +32,10 @@ section{padding:clamp(64px,9vw,120px) var(--pad)}
 .btn:hover{background:var(--cream)}
 :focus-visible{outline:3px solid var(--lime);outline-offset:3px}
 
-.garland{height:72px;background:url(assets/garland.svg) center top/360px 72px repeat-x}
+.leak{height:34px;position:relative}
+.leak::before{content:"";position:absolute;inset:0 0 auto;height:680px;pointer-events:none;background:radial-gradient(ellipse 34% 95% at 101% 8%,rgba(255,176,92,.8) 0,rgba(240,96,52,.5) 28%,rgba(190,34,74,.26) 58%,transparent 100%),radial-gradient(ellipse 75% 42% at 82% -8%,rgba(236,84,60,.42) 0,rgba(170,30,70,.2) 50%,transparent 100%)}
+.vows .leak::before{transform:scaleX(-1);opacity:.75}
+header,.hero .wrap,.vows .wrap{position:relative;z-index:1}
 
 header{display:flex;justify-content:space-between;align-items:center;padding:4px var(--pad) 20px}
 header img{width:104px}
@@ -79,14 +82,11 @@ h1 .script{display:block;font-size:.64em;margin:-.02em 0 0 .04em;color:var(--can
 .lace{position:relative}
 .lace::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:15px;background:radial-gradient(circle at 50% 100%,var(--edge) 14px,transparent 14.6px) center bottom/30px 15px repeat-x}
 .vows{background:var(--plum);--edge:var(--plum);padding-top:0}
-.vows .garland{margin:0 calc(-1*var(--pad)) clamp(32px,5vw,56px)}
+.vows .leak{margin:0 calc(-1*var(--pad)) clamp(32px,5vw,56px)}
 .book,.paper{color:var(--wine);--soft:#6b4a57}
 .table{position:relative;max-width:880px;margin:0 auto}
-.table::before,.table::after{content:"";position:absolute;width:340px;height:460px;bottom:-120px;pointer-events:none;filter:blur(3px)}
-.table::before{right:calc(100% - 90px);background:radial-gradient(circle at 120px 250px,rgba(255,200,120,0.42) 0,rgba(255,200,120,0.34) 25px,rgba(255,170,80,0.09) 33px,transparent 90px),radial-gradient(circle at 196px 176px,rgba(255,200,120,0.34) 0,rgba(255,200,120,0.27) 14px,rgba(255,170,80,0.07) 22px,transparent 57px),radial-gradient(circle at 210px 300px,rgba(255,176,96,0.26) 0,rgba(255,176,96,0.21) 33px,rgba(255,170,80,0.06) 41px,transparent 114px),radial-gradient(circle at 84px 140px,rgba(255,200,120,0.22) 0,rgba(255,200,120,0.18) 6px,rgba(255,170,80,0.05) 14px,transparent 33px)}
-.table::after{left:calc(100% - 90px);background:radial-gradient(circle at 190px 206px,rgba(255,200,120,0.4) 0,rgba(255,200,120,0.32) 29px,rgba(255,170,80,0.09) 37px,transparent 102px),radial-gradient(circle at 250px 296px,rgba(255,200,120,0.32) 0,rgba(255,200,120,0.26) 15px,rgba(255,170,80,0.07) 23px,transparent 60px),radial-gradient(circle at 120px 310px,rgba(255,176,96,0.26) 0,rgba(255,176,96,0.21) 37px,rgba(255,170,80,0.06) 45px,transparent 126px),radial-gradient(circle at 226px 110px,rgba(255,200,120,0.2) 0,rgba(255,200,120,0.16) 8px,rgba(255,170,80,0.04) 16px,transparent 39px),radial-gradient(circle at 150px 120px,rgba(255,200,120,0.26) 0,rgba(255,200,120,0.21) 3px,rgba(255,170,80,0.06) 11px,transparent 24px)}
 .book{position:relative;z-index:1}
-.vows{overflow-x:clip}
+.hero,.vows{overflow-x:clip}
 .rsvp .lead{max-width:36em;margin-top:18px;font-size:1.1rem}
 .book{display:grid;grid-template-columns:.8fr 1.2fr;max-width:880px;margin:0 auto;background:#fffdf8;border-radius:6px;box-shadow:0 0 90px -10px rgba(255,190,110,.28)}
 .book>*{padding:clamp(28px,4vw,48px)}
@@ -159,7 +159,7 @@ footer p+p{margin-top:10px}
  .duo{grid-template:"h" "p" "s"/1fr}.duo .snap{margin-top:28px}
  .steps li{grid-template-columns:1fr;gap:6px}
  .end .wrap>div{text-align:center}
- .lead-shot{justify-self:start;max-width:480px}.patch{right:-3%}
+ .lead-shot{justify-self:start;max-width:480px}.patch{right:1%}
  h1{font-size:clamp(6.4rem,33vw,9rem)}
  footer .wrap{grid-template-columns:1fr}
  .nights text{font-size:40px}
@@ -168,7 +168,7 @@ footer p+p{margin-top:10px}
 </style>
 </head>
 <body>
-<div class="garland" aria-hidden="true"></div>
+<div class="leak" aria-hidden="true"></div>
 <header>
   <img src="assets/logo-lime.png" alt="meri" width="1056" height="219">
   <a class="btn" href="#say-i-do">Say I do</a>
@@ -224,7 +224,7 @@ footer p+p{margin-top:10px}
   <div><h2>So, who did she marry?</h2><p class="script">Herself.</p></div>
 </div></section>
 
-<section class="vows lace"><div class="garland" aria-hidden="true"></div><div class="wrap"><p class="script ask" id="say-i-do">Will you?</p><div class="table">
+<section class="vows lace"><div class="leak" aria-hidden="true"></div><div class="wrap"><p class="script ask" id="say-i-do">Will you?</p><div class="table">
   <div class="book">
     <div class="page"><span class="script" aria-hidden="true">I promise</span><h2>Take your vows</h2><p>Pick the ones you mean, then sign below.</p></div>
     <ul class="vowlist" id="vows"></ul>
